@@ -1,0 +1,22 @@
+{
+  "QualificationAgentvLEICredential": {},
+  "QualifiedvLEIIssuervLEICredential": {
+    "qa": "QualificationAgentvLEICredential"
+  },
+  "LegalEntityvLEICredential": {
+    "qvi": "QualifiedvLEIIssuervLEICredential"
+  },
+  "OORAuthorizationvLEICredential": {
+    "le": "LegalEntityvLEICredential"
+  },
+  "LegalEntityOfficialOrganizationalRolevLEICredential": {
+    "auth": "OORAuthorizationvLEICredential"
+  },
+  "ECRAuthorizationvLEICredential": {
+    "le": "LegalEntityvLEICredential"
+  },
+  "LegalEntityEngagementContextRolevLEICredential": {
+    "auth": "ECRAuthorizationvLEICredential",
+    "le": "LegalEntityvLEICredential"
+  }
+}
