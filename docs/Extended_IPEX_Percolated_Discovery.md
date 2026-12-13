@@ -74,12 +74,12 @@ The verifier processes the `pd` entries in **reverse key order** (root to leaf),
 sequenceDiagram
     participant H as Holder
     participant V as Verifier
-    participant I1 as Issuer 1 (Leaf)
+    participant I1 as Issuer 1 (Root)
     participant I2 as Issuer 2
-    participant I3 as Issuer 3 (Root)
+    participant I3 as Issuer 3 (Leaf)
 
     H->>V: /ipex/grant with pd map
-    Note over V: pd contains SAIDs in reverse chain order:<br/>1. SAID-root → Issuer1 OOBI<br/>2. SAID-middle → Issuer2 OOBI<br/>3. SAID-leaf → Issuer3 OOBI
+    Note over V: pd contains SAIDs in reverse chain order:<br/>1. SAID-leaf → Issuer3 OOBI<br/>2. SAID-middle → Issuer2 OOBI<br/>3. SAID-root → Issuer1 OOBI
 
     Note over V: Process in REVERSE key order<br/>(root first, leaf last)
 
@@ -239,7 +239,7 @@ In this example, the credential chain (from leaf to root) is:
 | 4 | `EBE38PsL_AtUJdfY...` | Legal Entity vLEI | `EK4IkBaWvVlkfisc...` |
 | 5 (Root) | `ECSwWlVflRchb86O...` | QVI vLEI Credential | `EE9CDfykPbT--_v5...` |
 
-The verifier processes these in the order listed (which is the reverse of the issuance chain).
+The verifier processes these in the reverse of the order listed (root first).
 
 ---
 
@@ -255,7 +255,7 @@ Before processing the `pd` field, the verifier **MUST**:
 
 ### 6.2 Processing Steps
 
-For each entry in the `pd` map, processed in **reverse key order** (first key to last key):
+For each entry in the `pd` map, processed in **reverse key order** (last key to first key):
 
 ```
 ALGORITHM: Percolated Discovery Resolution
