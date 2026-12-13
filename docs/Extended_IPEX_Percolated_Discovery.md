@@ -146,6 +146,7 @@ The `pd` field is located in the attributes block (`a`) of the `/ipex/grant` EXN
 | `pd.<SAID>` | object | — | Discovery information for the credential identified by `<SAID>`. |
 | `pd.<SAID>.i` | string | REQUIRED | The AID of the issuer of the credential identified by `<SAID>`. |
 | `pd.<SAID>.o` | string | REQUIRED | An OOBI URL for resolving the issuer AID. This OOBI **SHOULD** include the `/registrar` role suffix. |
+| `pd.<SAID>.w` | string | OPTIONAL | An OOBI URL for the issuer AID through one of its witnesses (`/oobi/{issuer-aid}/witness/{witness-aid}`), so that a verifier can fetch the issuer's KEL from its witnesses and compare them, rather than take it from the registrar alone. |
 
 ### 4.3 Key Ordering
 
@@ -435,7 +436,7 @@ When resolution fails for any entry, the verifier **SHOULD**:
 
 ### 9.5 Watchers and Watcher Networks
 
-Verifiers ** SHOULD ** add newly discovered Issuer AIDs to their list of watched AIDs via a local watcher and a Watcher Network of their choosing.  This ensures that verification of future credentials from the same issuer resolve more quickly because the Verifier has up to date keystate.
+Verifiers ** SHOULD ** add newly discovered Issuer AIDs to their list of watched AIDs via a local watcher and a Watcher Network of their choosing.  This ensures that verification of future credentials from the same issuer resolve more quickly because the Verifier has up to date keystate. The `w` OOBI, when given, is where such a watcher finds the issuer's witnesses.
 
 ---
 
@@ -488,6 +489,11 @@ The credentials resolved via percolated discovery are standard ACDCs. This speci
         "type": "string",
         "format": "uri",
         "description": "An OOBI URL for resolving the issuer AID, preferably with the /registrar role suffix"
+      },
+      "w": {
+        "type": "string",
+        "format": "uri",
+        "description": "An OOBI URL for the issuer AID through one of its witnesses"
       }
     },
     "additionalProperties": false
